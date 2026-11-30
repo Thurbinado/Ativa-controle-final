@@ -1,0 +1,43 @@
+BACKUP AUTOMÁTICO SEMANAL · ATIVA HUB
+=================================================================
+
+Toda segunda-feira, de madrugada, o GitHub copia sozinho todos os dados
+do Supabase (alunos, fichas, pesos, exercícios, HUB e fotos) e guarda a
+cópia por 90 dias. Ou seja: sempre existem as últimas ~12 cópias semanais.
+Não precisa deixar nenhum computador ligado.
+
+IMPORTANTE: use um repositório PRIVADO, separado do repositório do app.
+O backup tem dados de saúde dos alunos.
+
+
+CONFIGURAR (uma vez só, ~10 minutos)
+
+1) No GitHub: New repository → nome: ativa-backup → marque PRIVATE → Create.
+2) Clique em "uploading an existing file" e envie o conteúdo desta pasta:
+   backup.mjs, LEIA-ME.txt e a pasta .github (com o arquivo backup.yml dentro).
+   Atenção: pastas que começam com ponto podem ficar ocultas no computador.
+   Se a pasta .github não aparecer, use "Add file → Create new file",
+   digite o nome  .github/workflows/backup.yml  e cole o conteúdo do arquivo.
+3) No Supabase: Project Settings → API Keys → copie a chave SECRETA
+   ("secret" ou "service_role"). Ela abre tudo: só use neste lugar.
+4) No repositório ativa-backup: Settings → Secrets and variables → Actions
+   → New repository secret. Crie dois:
+     SUPABASE_URL          = a Project URL (ex.: https://abcdefg.supabase.co)
+     SUPABASE_SERVICE_KEY  = a chave secreta do passo 3
+5) Aba Actions → "Backup semanal Ativa HUB" → Run workflow.
+   Em 1 minuto deve ficar verde. Isso confirma que está tudo certo.
+
+
+ONDE FICAM AS CÓPIAS
+Aba Actions → clique numa execução → no fim da página, em "Artifacts",
+baixe "backup-ativa-N" (um .zip com as tabelas em CSV, as fotos e um
+RESUMO.txt com a quantidade de registros).
+Se uma execução falhar, o GitHub manda e-mail para o dono do repositório.
+
+
+COMO RESTAURAR (se um dia precisar)
+1) Crie as tabelas de novo rodando backend/schema.sql no Supabase.
+2) Table Editor → abra cada tabela → Insert → Import data from CSV,
+   nesta ordem: equipe, exercises, students, weights, fichas.
+   (A tabela hub é só o "quem está na academia agora": não precisa.)
+3) Storage → fotos → envie os arquivos da pasta fotos do backup.

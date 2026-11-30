@@ -1,0 +1,90 @@
+ATIVA HUB · COMO COLOCAR NO AR
+=================================================================
+
+O QUE TEM NESTA PASTA
+- index.html .............. página inicial (escolher Android ou iPad)
+- android/ e ipad/ ........ o app de cada tablet
+- config.js ............... onde você cola os dados do Supabase (passo 4)
+- supabase.js ............. biblioteca do Supabase (não mexer)
+- backend/schema.sql ...... cria o banco de dados (passo 2)
+- modelo-importacao.csv ... modelo de planilha para importar os alunos
+- backup-automatico/ ...... cópia semanal automática dos dados (passo 8)
+
+Sem preencher o config.js, o app abre no modo demonstração.
+Os nomes dos menus do Supabase podem variar um pouco com o tempo.
+A pasta backup-automatico NÃO vai para o repositório do app (passo 5).
+
+
+1) CRIAR O PROJETO NO SUPABASE (grátis)
+   - Entre em supabase.com e crie uma conta (pode usar a do GitHub).
+   - New project → nome: ativa-hub
+   - Database password: crie uma senha forte e GUARDE.
+   - Region: South America (São Paulo).
+   - Espere 1 ou 2 minutos até o projeto ficar pronto.
+
+2) CRIAR AS TABELAS
+   - Menu lateral → SQL Editor → New query.
+   - Abra backend/schema.sql, copie tudo, cole e clique em Run.
+   - Deve aparecer "Success". Pode rodar de novo sem problema.
+   - Ainda no SQL Editor, rode esta linha com o e-mail da academia:
+       insert into public.equipe (email) values ('email-da-academia@exemplo.com');
+     (Só e-mails dessa tabela conseguem ver os dados.)
+
+3) CRIAR O LOGIN DA ACADEMIA
+   - Authentication → Users → Add user → Create new user.
+   - Use o MESMO e-mail do passo 2 e uma senha.
+   - Marque "Auto Confirm User".
+   - Segurança extra: Authentication → Sign In / Providers →
+     desligue "Allow new users to sign up".
+
+4) LIGAR O APP AO BANCO
+   - Project Settings → API (ou "API Keys").
+   - Copie a "Project URL" e a chave pública ("publishable" ou "anon public").
+   - Abra config.js e cole nos campos url e key. Salve.
+   - NUNCA use a chave "service_role"/"secret" no app.
+   - A chave pública pode ficar visível: quem protege os dados é o login
+     e as regras do banco (RLS).
+
+5) PUBLICAR
+   - No repositório do GitHub (o mesmo do teste), apague os arquivos antigos
+     e envie o conteúdo desta pasta, MENOS a pasta backup-automatico.
+     Commit changes.
+   - O endereço continua o mesmo: https://SEU-USUARIO.github.io/ativa-hub/
+
+6) INSTALAR NOS TABLETS
+   - Android: Chrome → abrir o link → Tablet Android → menu ⋮ → Instalar app.
+   - iPad: Safari → abrir o link → iPad → Compartilhar → Adicionar à Tela de Início.
+   - Entrar com o e-mail e a senha do passo 3.
+   - Todos os tablets usam o mesmo login e veem os mesmos dados em tempo real.
+
+7) IMPORTAR OS ALUNOS
+   - Preencha modelo-importacao.csv no Excel ou no Google Planilhas.
+   - Colunas: nome; horario; dias; idade; peso; comorbidades
+     (só nome e horario são obrigatórios)
+     horario: hora de início (6, 6h ou 6-7)
+     dias: Seg Ter Qua Qui Sex Sab Dom
+     comorbidades: separe por / (ex.: Hipertensão/Diabetes)
+   - Salve como CSV. No app: Alunos → Importar planilha.
+   - O app mostra o que vai entrar e o que tem erro antes de importar.
+   - Fotos: filtre "Sem foto" na lista de Alunos e vá tirando aos poucos.
+
+8) LIGAR O BACKUP SEMANAL
+   - Siga o LEIA-ME da pasta backup-automatico (repositório PRIVADO separado).
+
+
+EDITAR A FICHA
+- Pela lista de Alunos (toque no nome) ou direto do HUB: abra a ficha do
+  aluno e toque em "Editar ficha". Ao salvar, volta para a ficha do dia
+  com as mudanças, e os exercícios já marcados continuam marcados.
+
+SEM INTERNET
+O app continua funcionando com os dados que já estão no tablet. As mudanças
+ficam guardadas e são enviadas quando a internet volta. O indicador perto do
+botão Sair mostra: Sincronizado / Salvando… / Sem internet · N pendentes.
+
+CUIDADOS
+- Plano grátis do Supabase: o projeto pausa depois de uma semana com pouca
+  atividade. Com uso diário isso não acontece. Se a academia fechar por
+  um tempo, entre no painel do Supabase e reative o projeto.
+- O plano grátis não faz backup automático: por isso o passo 8.
+- Pesos com mais de 12 meses são apagados automaticamente.
